@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARS-demosite</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      margin: 10px;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .services-container hr {
+      background-color: rgb(62, 140, 167);
+      border: none;
+      height: 3px;
+    }
+
+    h2 {
+      color: rgb(32, 134, 168);
+      margin: 0;
+    }
+
+    h3 {
+      font-weight: normal;
+      color: rgb(68, 68, 68);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 75px;
+      background-color: lightgray;
+      box-shadow: 12px 0px 10px rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo-image {
+      height: 75px;
+    }
+
+    .nav-buttons {
+      display: flex;
+      align-items: center;
+      margin-right: 50px;
+      gap: 6px;
+      height: 100%;
+    }
+
+    .btn {
+      background-color: transparent;
+      border: none;
+      cursor: pointer;
+      transition: 0.15s;
+      padding: 15px;
+      border-radius: 6px;
+    }
+
+    .btn:hover {
+      background-color: rgb(156, 156, 156);
+    }
+
+    .app-container {
+      margin-top: 85px;
+    }
+
+    .page-info-container {
+      margin: 10px;
+      padding: 15px;
+      background-color: rgb(255, 255, 255);
+      box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .services-container {
+      display: flex;
+      flex-direction: row;
+      background-color: rgb(203, 221, 219);
+      padding: 10px;
+    }
+
+    .listed-services p {
+      margin: 0;
+    }
+
+    .contacts-container {
+      min-width: 300px;
+      text-align: center;
+    }
+
+    .btn-whatsapp {
+      padding: 15px 40px;
+      font-size: large;
+      border: none;
+      border-radius: 15px;
+      color: white;
+      background-color: rgb(42, 177, 42);
+      box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.15s;
+    }
+
+    .btn-whatsapp:hover {
+      opacity: 0.8;
+    }
+
+    .btn-whatsapp:active {
+      opacity: 0.3;
+    }
+
+    .contacts-container hr {
+      background-color: rgb(168, 168, 168);
+    }
+
+    .jobs-done {
+      max-width: 300px;
+      padding: 20px;
+    }
+
+    .jobs-done h4 {
+      color: rgb(83, 83, 83);
+      text-align: start;
+    }
+
+    .jobs-done h3 {
+      font-weight: bold;
+      color: black;
+      font-size: 14px;
+      text-align: start;
+    }
+
+    .middle {
+      display: flex;
+      gap: 20px;
+      padding: 10px 20px;
+      max-width: 1200px;
+      margin: auto;
+      width: 100%;
+    }
+
+    .middle div {
+      flex: 1;
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      line-height: 1.6;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .book-btn {
+      width: 100%;
+      padding: 14px;
+      background: #2086a8;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .visuals-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 15px;
+      padding: 0px 15px;
+      margin-top: 15px;
+    }
+
+    .written-info-container {
+      padding: 20px;
+    }
+
+    .written-info-container hr {
+      color: lightgray;
+    }
+
+    footer {
+      width: 100%;
+      background-color: rgb(41, 41, 41);
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      column-gap: 65px;
+    }
+
+    footer h3 {
+      color: rgb(207, 207, 207);
+    }
+
+    footer h1 {
+      color: rgb(141, 141, 141);
+    }
+
+    .brand-two-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 65px;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .menu-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      padding: 10px 15px;
+    }
+
+    @media (max-width: 900px) {
+      .menu-btn {
+        display: block;
+      }
+
+      .nav-buttons {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        margin-right: 0;
+        background: lightgray;
+      }
+
+      .nav-buttons.open {
+        display: flex;
+      }
+
+      .nav-buttons .btn {
+        width: 100%;
+        text-align: left;
+        border-top: 1px solid #aaa;
+      }
+
+      header {
+        flex-wrap: wrap;
+      }
+
+      .services-container {
+        flex-direction: column-reverse;
+      }
+
+      .contacts-container {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .jobs-done {
+        max-width: 100%;
+      }
+
+      .visuals-container,
+      .middle {
+        flex-direction: column;
+      }
+
+      footer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        height: auto; 
+        flex-wrap: wrap;
+        padding: 10px 0;
+      }
+
+      .nav-buttons {
+        margin-right: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+
+      .app-container {
+        margin-top: 110px;
+      }
+
+      .page-info-container {
+        margin: 5px;
+      }
+
+      .btn-whatsapp {
+        width: 100%;
+        padding: 15px 10px;
+      }
+
+      footer {
+        grid-template-columns: 1fr;
+        column-gap: 0;
+      }
+
+      .brand-two-columns {
+        column-gap: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div style="font-weight:bold; padding-left:15px; font-size:20px;">ARS Repairs</div>
+    <button id="menuBtn" class="menu-btn">&#9776 menu</button>
+    <div class="nav-buttons">
+      <button class="btn">Home</button>
+      <select class="btn">
+        <option>Our Services</option>
+        <option>Fridge</option>
+        <option>Washing Machine</option>
+        <option>Stove & Oven</option>
+        <option>Cold Room</option>
+      </select>
+      <select class="btn">
+        <option>Areas</option>
+        <option>Bethal</option>
+        <option>Secunda</option>
+        <option>Trichadt</option>
+      </select>
+      <button class="btn">Book Repair</button>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <section class="services-container">
+      <div class=" page-info-container">
+        <h2>We Repair Appliances</h2>
+
+        <hr>
+
+        <h4 style="font-weight: normal;">We are in your neighbourhood, and we can fix if fast!</h4>
+
+        <p>We repair all makes and types of home appliances. Offering same-day, on-site service. All repairs are done by
+          a
+          professional, highly experienced technicians fully employed by us. If you search for appliance repair near me,
+          you are in the right place: our technicians are already working in your area across Bethal, Secunda and
+          Trichadt.
+        </p>
+
+        <div class="listed-services">
+          <p>✓ Same-day repair</p>
+          <p>✓ On-site service</p>
+          <p>✓ Expert technicians</p>
+          <p>✓ Guaranteed workmanship</p>
+          <p>✓ Quality genuine parts</p>
+          <p>✓ Available across Bethal</p>
+        </div>
+
+
+
+        <h4>Give us a call today or schedule your repair online!</h4>
+
+        <hr>
+
+        <p>Trust the experience</p>
+
+        <p>We bring experience, knowledge, and tools to your home. You get great service, a fixed appliance, and a
+          gaurantee.</p>
+
+      </div>
+
+      <div class="contacts-container">
+        <h3>Call to Book a Repair</h3>
+        <p>Mon-Fri 8-17, Sat 8-12</p>
+
+        <button class="btn-whatsapp">(079) 810 4487</button>
+
+        <div class="jobs-done">
+          <h4>We can help you with:</h4>
+
+          <hr>
+          <h3>WASHING MACHINE REPAIRS</h3>
+          <hr>
+          <h3>FRIDGE & FREEZER REPAIRS</h3>
+          <hr>
+          <h3>STOVE & OVEN REPAIRS</h3>
+          <hr>
+          <h3>TUMBLE DRYER REPAIRS</h3>
+          <hr>
+          <h3>APPLIANCE REPAIRS</h3>
+          <hr>
+          <h3>DISH WASHER REPAIRS</h3>
+        </div>
+
+
+      </div>
+    </section>
+
+    <section class="visuals-container">
+      <div class="written-info-container">
+        <h2>We Repair Appliances - Your #1 On-site Repair Service</h2>
+        <hr>
+        <p>Get your appliance repaired today - experience why thousands of people love and recommend our repair service.
+          Give us a call, we will get your appliances back in working order in a heartbeat!</p>
+      </div>
+      <img src="IMG-20261218-WA0018.jpg" alt="picture of appliances">
+
+    </section>
+
+    <section class="middle">
+      <div>
+        <h2>Why Choose Us?</h2>
+        <hr>
+        <p>✓ Same-day service<br>✓ On-site repairs<br>✓ All brands<br>✓ Guaranteed work</p>
+        <h2 style="margin-top:20px;">FAQ</h2>
+        <hr>
+        <p><b>How fast?</b><br>Same-day if you call before lunch.</p>
+        <p><b>Do you come to me?</b><br>Yes, Bethal, Secunda, Trichardt.</p>
+      </div>
+      <div>
+        <h2>Book a Repair Online</h2>
+        <hr>
+        <input placeholder="Your name">
+        <input placeholder="Phone number">
+        <select>
+          <option>What needs fixing?</option>
+          <option>Fridge</option>
+          <option>Washing Machine</option>
+          <option>Stove</option>
+          <option>Cold Room</option>
+        </select>
+        <textarea placeholder="Describe the problem"></textarea>
+        <button class="book-btn">Book Repair</button>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <section class="services-column">
+      <h1>Services</h1>
+      <hr>
+      <h3>Washing Machine Repairs </h3>
+      <hr>
+      <h3>Fridge & Freezer Repairs </h3>
+      <hr>
+      <h3>Dishwasher Repairs </h3>
+      <hr>
+      <h3>Tumble Dryer Repairs </h3>
+      <hr>
+      <h3>Stove & Oven Repairs </h3>
+      <hr>
+      <h3>Appliance Repairs </h3>
+    </section>
+
+    <section class="areas-column">
+      <h1>Areas</h1>
+      <hr>
+      <h3>Bethal </h3>
+      <hr>
+      <h3>Trichadt </h3>
+      <hr>
+      <h3>Secunda </h3>
+    </section>
+
+    <section class="brands-column">
+      <h1>Brands</h1>
+      <div class="brand-two-columns">
+
+        <div class="first-column">
+          <h3>Defy </h3>
+          <hr>
+          <h3>Samsung </h3>
+          <hr>
+          <h3>LG </h3>
+          <hr>
+          <h3>Bosch </h3>
+          <hr>
+          <h3>Speed Queen</h3>
+          <hr>
+          <h3>Whirlpool </h3>
+        </div>
+
+        <div class="second-column">
+          <h3>AEG </h3>
+          <hr>
+          <h3>Miele </h3>
+          <hr>
+          <h3>Smeg </h3>
+          <hr>
+          <h3>Kelvinator </h3>
+          <hr>
+          <h3>ELBA</h3>
+          <hr>
+          <h3>Hisense </h3>
+        </div>
+      </div>
+
+    </section>
+  </footer>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navButtons = document.querySelector('.nav-buttons');
+
+    menuBtn.addEventListener('click', () => {
+      navButtons.classList.toggle('open');
+    });
+  </script>
+</body>
+
+</html>
