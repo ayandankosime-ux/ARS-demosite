@@ -15,6 +15,7 @@
       flex-direction: column;
       margin: 10px;
       font-family: Arial, Helvetica, sans-serif;
+      background-color: white;
     }
 
     .services-container hr {
@@ -38,16 +39,17 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 75px;
-      background-color: lightgray;
+      background-color: white;
       box-shadow: 12px 0px 10px rgba(0, 0, 0, 0.5);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      z-index: 50;
     }
 
     .logo-image {
       height: 75px;
+      margin: 0;
     }
 
     .nav-buttons {
@@ -73,6 +75,36 @@
 
     .app-container {
       margin-top: 85px;
+    }
+
+    .hero-section {
+      margin-bottom: 15px;
+      position: relative;
+    }
+
+    .hero-image {
+      filter: brightness(30%) blur(1px);
+      width: 100%;
+      height: 500px;
+      object-fit: cover;
+      z-index: 1;
+      display: block;
+    }
+
+    .hero-info {
+      position: absolute;
+      top: 20%;
+      left: 0;
+      right: 0;
+      z-index: 2;
+      font-family: 'Arial Narrow Bold', sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    .hero-info h2 {
+      font-weight: normal;
+      color: white;
     }
 
     .page-info-container {
@@ -174,6 +206,15 @@
       border-radius: 10px;
       font-weight: bold;
       cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .book-btn:hover {
+      opacity: 0.8;
+    }
+
+    .book-btn:active {
+      opacity: 0.3;
     }
 
     .visuals-container {
@@ -324,10 +365,10 @@
 <body>
 
   <header>
-    <div style="font-weight:bold; padding-left:15px; font-size:20px;">ARS Repairs</div>
+    <img src="IMG-20261219-WA9946.jpg" class="logo-image">
     <button id="menuBtn" class="menu-btn">&#9776 menu</button>
     <div class="nav-buttons">
-      <button class="btn">Home</button>
+      <button class="btn" onclick="window.scrollTo({top: 0, behaviour: 'smooth'})">Home</button>
       <select class="btn">
         <option>Our Services</option>
         <option>Fridge</option>
@@ -341,14 +382,36 @@
         <option>Secunda</option>
         <option>Trichadt</option>
       </select>
-      <button class="btn">Book Repair</button>
+      <button class="btn" onclick="document.querySelector('.middle').scrollIntoView({behavior: 'smooth'})">Book Repair</button>
     </div>
   </header>
 
   <main class="app-container">
+    <section class="hero-section">
+      <img class="hero-image" src="IMG-20261218-WA0019.jpg" alt="hero-section">
+
+      <div class="hero-info">
+        <h1>Chris Applications Repairs & Services: Fridges, Washing Machines & Stoves</h1>
+
+        <h2>Expert Repairs for Fridges, Washers, Stoves & Dryers - Fast Turnaround Guaranteed</h2>
+      </div>
+      
+    </section>
+
+    <section class="visuals-container">
+      <div class="written-info-container">
+        <h2>Chris Applications Repairs & Services - Your #1 On-site Repair Service</h2>
+        <hr>
+        <p>Get your appliance repaired today - experience why thousands of people love and recommend our repair service.
+          Give us a call, we will get your appliances back in working order in a heartbeat!</p>
+      </div>
+      <img src="IMG-20261218-WA0018.jpg" alt="picture of appliances">
+
+    </section>
+
     <section class="services-container">
       <div class=" page-info-container">
-        <h2>We Repair Appliances</h2>
+        <h2>Chris Applications Repairs & Services </h2>
 
         <hr>
 
@@ -387,7 +450,7 @@
         <h3>Call to Book a Repair</h3>
         <p>Mon-Fri 8-17, Sat 8-12</p>
 
-        <button class="btn-whatsapp">(079) 810 4487</button>
+        <a class="btn-whatsapp" href="https://wa.me/27798104487" target="_blank" style="display: block; text-decoration: none;">(079) 810 4487</a>
 
         <div class="jobs-done">
           <h4>We can help you with:</h4>
@@ -406,19 +469,7 @@
           <h3>DISH WASHER REPAIRS</h3>
         </div>
 
-
       </div>
-    </section>
-
-    <section class="visuals-container">
-      <div class="written-info-container">
-        <h2>We Repair Appliances - Your #1 On-site Repair Service</h2>
-        <hr>
-        <p>Get your appliance repaired today - experience why thousands of people love and recommend our repair service.
-          Give us a call, we will get your appliances back in working order in a heartbeat!</p>
-      </div>
-      <img src="IMG-20261218-WA0018.jpg" alt="picture of appliances">
-
     </section>
 
     <section class="middle">
@@ -444,7 +495,7 @@
           <option>Cold Room</option>
         </select>
         <textarea placeholder="Describe the problem"></textarea>
-        <button class="book-btn">Book Repair</button>
+        <button class="book-btn" onclick="window.open('https://wa.me/27798104487?text=Hi, I need a repair')">Book Repair</button>
       </div>
     </section>
 
